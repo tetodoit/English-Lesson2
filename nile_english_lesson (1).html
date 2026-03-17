@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Lesson: The Nile's Plastic Hunters</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nile: #1a6b8a;
+    --nile-light: #2a9bb5;
+    --nile-pale: #d0eef7;
+    --sand: #f5e6c8;
+    --sand-dark: #e8c97a;
+    --green: #2d7a4f;
+    --green-light: #4caf77;
+    --green-pale: #d4f0e2;
+    --plastic: #e84c4c;
+    --plastic-light: #ff7b7b;
+    --amber: #f0a500;
+    --amber-light: #ffd166;
+    --purple: #7b4fa6;
+    --purple-light: #b27fd4;
+    --dark: #1a2535;
+    --text: #2c3e50;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --border: #e0e8f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #e8f4fa 0%, #f5f0e8 50%, #e8f5ee 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    background: linear-gradient(135deg, #0d3b52 0%, #1a6b8a 40%, #2d7a4f 100%);
+    color: white;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    min-height: 380px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 50px 40px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--amber-light);
+    color: var(--dark);
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .hero h1 span { color: var(--amber-light); }
+
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 550px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .hero-levels {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .level-pill {
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 2px solid;
+  }
+
+  .level-from { border-color: var(--amber-light); color: var(--amber-light); }
+  .level-arrow { color: white; font-size: 1.4rem; display: flex; align-items: center; }
+  .level-to { background: var(--amber-light); color: var(--dark); border-color: var(--amber-light); }
+
+  /* Nile Wave SVG background */
+  .hero-svg {
+    position: absolute;
+    bottom: 0; right: 0;
+    opacity: 0.15;
+    width: 55%;
+    max-width: 520px;
+  }
+
+  /* Floating icons */
+  .hero-floats {
+    position: absolute;
+    top: 20px; right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 3;
+    opacity: 0.85;
+  }
+
+  .float-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    backdrop-filter: blur(8px);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    animation: floatBob 3s ease-in-out infinite;
+  }
+
+  .float-icon:nth-child(2) { animation-delay: 0.8s; }
+  .float-icon:nth-child(3) { animation-delay: 1.6s; }
+
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ===== NAV TABS ===== */
+  .nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 0;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    padding: 16px 18px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #777;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+
+  .tab-btn:hover { color: var(--nile); }
+  .tab-btn.active { color: var(--nile); border-bottom-color: var(--nile); }
+
+  .tab-btn span { margin-right: 6px; }
+
+  /* ===== MAIN CONTENT ===== */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .section-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .section-title p {
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: 2px;
+  }
+
+  /* ===== ARTICLE SECTION ===== */
+  .article-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+  }
+
+  .article-hero-img {
+    width: 100%;
+    background: linear-gradient(135deg, #0d3b52, #1a6b8a, #2d7a4f);
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .article-body {
+    padding: 36px 40px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--text);
+  }
+
+  .article-body p { margin-bottom: 20px; }
+
+  .article-body p:last-child { margin-bottom: 0; }
+
+  .article-pull-quote {
+    border-left: 5px solid var(--nile-light);
+    padding: 14px 20px;
+    margin: 24px 0;
+    background: var(--nile-pale);
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--nile);
+    font-weight: 600;
+  }
+
+  .article-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  .stat-box {
+    background: linear-gradient(135deg, var(--nile), var(--nile-light));
+    color: white;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .stat-box .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    display: block;
+  }
+
+  .stat-box .stat-label {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ===== VOCAB TABLE ===== */
+  .vocab-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .vocab-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    border-left: 5px solid;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .vocab-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+  }
+
+  .vocab-card:nth-child(5n+1) { border-left-color: var(--nile); }
+  .vocab-card:nth-child(5n+2) { border-left-color: var(--green); }
+  .vocab-card:nth-child(5n+3) { border-left-color: var(--plastic); }
+  .vocab-card:nth-child(5n+4) { border-left-color: var(--amber); }
+  .vocab-card:nth-child(5n+5) { border-left-color: var(--purple); }
+
+  .vocab-left .word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    display: block;
+  }
+
+  .vocab-left .pos {
+    display: inline-block;
+    font-size: 0.72rem;
+    background: var(--nile-pale);
+    color: var(--nile);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-top: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .vocab-right .meaning {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .vocab-right .synonyms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .syn-tag {
+    background: var(--green-pale);
+    color: var(--green);
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .vocab-right .example {
+    font-size: 0.88rem;
+    color: #666;
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+
+  .vocab-right .example::before { content: "📝 "; }
+
+  /* ===== COLLOCATION CARDS ===== */
+  .colloc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .colloc-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+
+  .colloc-card:hover { transform: translateY(-3px); }
+
+  .colloc-phrase {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--nile);
+    margin-bottom: 8px;
+  }
+
+  .colloc-meaning {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .colloc-why {
+    font-size: 0.82rem;
+    color: var(--purple);
+    background: #f5eefb;
+    border-radius: 8px;
+    padding: 7px 11px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .colloc-why::before { content: "💡 "; }
+
+  .colloc-example {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+
+  .colloc-example::before { content: "✏️ "; }
+
+  /* ===== STRUCTURES SECTION ===== */
+  .structure-card {
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+
+  .structure-header {
+    padding: 18px 24px;
+    color: white;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+  }
+
+  .structure-card:nth-child(1) .structure-header { background: linear-gradient(90deg, var(--nile), var(--nile-light)); }
+  .structure-card:nth-child(2) .structure-header { background: linear-gradient(90deg, var(--green), var(--green-light)); }
+  .structure-card:nth-child(3) .structure-header { background: linear-gradient(90deg, var(--plastic), var(--plastic-light)); }
+  .structure-card:nth-child(4) .structure-header { background: linear-gradient(90deg, var(--amber), var(--amber-light)); }
+  .structure-card:nth-child(5) .structure-header { background: linear-gradient(90deg, var(--purple), var(--purple-light)); }
+
+  .structure-body { padding: 22px 24px; }
+
+  .structure-quote {
+    background: #f7f9fc;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 14px;
+    border-left: 4px solid var(--nile-light);
+    line-height: 1.7;
+  }
+
+  .structure-quote strong { color: var(--nile); font-style: normal; }
+
+  .structure-explain {
+    font-size: 0.92rem;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .structure-template {
+    background: linear-gradient(90deg, #fff8e1, #fffde7);
+    border: 1px dashed var(--amber);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    color: #7a5c00;
+    font-weight: 700;
+  }
+
+  .structure-template::before { content: "🔧 Template: "; }
+
+  /* ===== PRACTICE SECTION ===== */
+  .practice-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .practice-tab {
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .practice-tab.active { background: var(--nile); color: white; border-color: var(--nile); }
+  .practice-tab:hover:not(.active) { border-color: var(--nile); color: var(--nile); }
+
+  .practice-set { display: none; }
+  .practice-set.active { display: block; }
+
+  .question-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+
+  .q-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    background: var(--nile);
+    color: white;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .fill-input {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+    max-width: 400px;
+    outline: none;
+    transition: border-color 0.2s;
+    color: var(--dark);
+  }
+
+  .fill-input:focus { border-color: var(--nile-light); }
+
+  .mc-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .mc-opt {
+    padding: 10px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    text-align: left;
+    color: var(--text);
+  }
+
+  .mc-opt:hover { border-color: var(--nile-light); background: var(--nile-pale); }
+  .mc-opt.correct { background: var(--green-pale); border-color: var(--green); color: var(--green); }
+  .mc-opt.wrong { background: #ffe8e8; border-color: var(--plastic); color: var(--plastic); }
+
+  .check-btn {
+    background: linear-gradient(90deg, var(--nile), var(--nile-light));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .check-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .answer-reveal {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--green-pale);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: var(--green);
+    font-weight: 700;
+    border: 1px solid var(--green-light);
+  }
+
+  .answer-reveal.show { display: block; }
+
+  .paraphrase-area {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    min-height: 80px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    color: var(--text);
+  }
+
+  .paraphrase-area:focus { border-color: var(--purple-light); }
+
+  .hint-badge {
+    display: inline-block;
+    background: #f5eefb;
+    color: var(--purple);
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  /* ===== RECALL SECTION ===== */
+  .recall-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--amber);
+  }
+
+  .recall-sentence {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .recall-blank {
+    display: inline-block;
+    border-bottom: 2.5px solid var(--amber);
+    min-width: 100px;
+    height: 24px;
+    margin: 0 4px;
+    vertical-align: bottom;
+  }
+
+  .recall-input {
+    border: none;
+    border-bottom: 2.5px solid var(--amber);
+    outline: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--nile);
+    min-width: 120px;
+    background: transparent;
+    padding: 0 4px;
+    text-align: center;
+  }
+
+  .recall-reveal-btn {
+    background: none;
+    border: 2px solid var(--amber);
+    border-radius: 10px;
+    padding: 7px 18px;
+    color: var(--amber);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .recall-reveal-btn:hover { background: var(--amber); color: white; }
+
+  .recall-answer {
+    display: none;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: var(--green);
+    font-weight: 800;
+    background: var(--green-pale);
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+
+  .recall-answer.show { display: block; }
+
+  /* ===== SCORE BADGE ===== */
+  .score-bar {
+    background: white;
+    border-radius: 14px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+
+  .score-emoji { font-size: 2rem; }
+
+  .score-info { flex: 1; }
+  .score-info h3 { font-weight: 800; color: var(--dark); margin-bottom: 2px; }
+  .score-info p { font-size: 0.85rem; color: #888; }
+
+  /* ===== TIP BOX ===== */
+  .tip-box {
+    background: linear-gradient(135deg, #fff8e1, #ffefc5);
+    border: 1px solid var(--amber-light);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 2rem; flex-shrink: 0; }
+
+  .tip-body h4 {
+    font-weight: 800;
+    color: #7a5000;
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+
+  .tip-body p {
+    font-size: 0.9rem;
+    color: #7a5000;
+    line-height: 1.6;
+  }
+
+  /* ===== PROGRESS ===== */
+  .progress-wrapper {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #777;
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--nile), var(--green-light));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .vocab-card { grid-template-columns: 1fr; }
+    .hero-floats { display: none; }
+    .mc-options { grid-template-columns: 1fr; }
+    .article-body { padding: 22px 20px; }
+    .hero-content { padding: 36px 20px 30px; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SCORE DASHBOARD IN NAV ===== */
+  .score-dashboard {
+    background: linear-gradient(135deg, #0d3b52, #1a6b8a);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .score-dashboard-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .score-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+  }
+
+  .score-chip-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .score-chip-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  .score-chip-val.gold { color: var(--amber-light); }
+
+  .section.active .vocab-card,
+  .section.active .colloc-card,
+  .section.active .structure-card,
+  .section.active .question-card,
+  .section.active .recall-card {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .section.active .vocab-card:nth-child(n) { animation-delay: calc(n * 0.05s); }
+
+  /* Number circle for recall */
+  .recall-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--amber);
+    color: white;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📖 English Lesson · B2 → C1</div>
+    <h1>The <span>Nile's</span><br>Plastic Hunters</h1>
+    <p>An immersive English study guide on environment, community resilience, and the fight against plastic pollution in Cairo's Nile.</p>
+    <div class="hero-levels">
+      <div class="level-pill level-from">B2 Current</div>
+      <div class="level-arrow">→</div>
+      <div class="level-pill level-to">C1 Target</div>
+    </div>
+  </div>
+  <div class="hero-floats">
+    <div class="float-icon">🌊</div>
+    <div class="float-icon">♻️</div>
+    <div class="float-icon">📚</div>
+  </div>
+  <!-- Nile wave illustration -->
+  <svg class="hero-svg" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,150 C80,100 120,200 200,150 C280,100 320,200 400,150 C440,125 470,140 500,130 L500,300 L0,300 Z" fill="white" opacity="0.3"/>
+    <path d="M0,180 C60,140 140,220 220,180 C300,140 360,220 440,180 L500,170 L500,300 L0,300 Z" fill="white" opacity="0.2"/>
+    <circle cx="420" cy="80" r="60" fill="white" opacity="0.05"/>
+    <circle cx="350" cy="50" r="35" fill="white" opacity="0.08"/>
+    <!-- Boat shape -->
+    <path d="M250,120 L290,120 L285,140 L255,140 Z" fill="white" opacity="0.4"/>
+    <path d="M262,110 L262,120" stroke="white" stroke-width="2" opacity="0.4"/>
+    <path d="M262,110 L280,115 L262,120 Z" fill="white" opacity="0.4"/>
+    <!-- Plastic bottle -->
+    <rect x="150" y="130" width="14" height="22" rx="4" fill="white" opacity="0.25"/>
+    <rect x="154" y="126" width="6" height="5" rx="2" fill="white" opacity="0.25"/>
+    <!-- Fish shapes -->
+    <ellipse cx="100" cy="170" rx="12" ry="6" fill="white" opacity="0.2"/>
+    <path d="M88,170 L80,165 L80,175 Z" fill="white" opacity="0.2"/>
+    <ellipse cx="130" cy="160" rx="10" ry="5" fill="white" opacity="0.15"/>
+    <path d="M120,160 L112,156 L112,164 Z" fill="white" opacity="0.15"/>
+  </svg>
+</div>
+
+<!-- SCORE DASHBOARD -->
+<div class="score-dashboard" id="global-dashboard">
+  <span class="score-dashboard-label">🏅 Your Score</span>
+  <div class="score-chip">
+    <span class="score-chip-label">Fill Blank</span>
+    <span class="score-chip-val" id="gd-fill">0/10</span>
+  </div>
+  <div class="score-chip">
+    <span class="score-chip-label">Multiple Choice</span>
+    <span class="score-chip-val" id="gd-mc">0/10</span>
+  </div>
+  <div class="score-chip" style="background:rgba(255,209,102,0.2);border-color:rgba(255,209,102,0.4);">
+    <span class="score-chip-label">Total</span>
+    <span class="score-chip-val gold" id="gd-total">0/20</span>
+  </div>
+  <div class="score-chip" style="background:rgba(255,209,102,0.2);border-color:rgba(255,209,102,0.4);">
+    <span class="score-chip-label">Overall</span>
+    <span class="score-chip-val gold" id="gd-pct">0%</span>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-wrapper">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showSection('article', this)"><span>📰</span>Article</button>
+    <button class="tab-btn" onclick="showSection('vocab', this)"><span>🔑</span>Vocabulary</button>
+    <button class="tab-btn" onclick="showSection('collocations', this)"><span>💬</span>Collocations</button>
+    <button class="tab-btn" onclick="showSection('structures', this)"><span>🏗️</span>Structures</button>
+    <button class="tab-btn" onclick="showSection('practice', this)"><span>✏️</span>Practice</button>
+    <button class="tab-btn" onclick="showSection('recall', this)"><span>🧠</span>Recall</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- ===== ARTICLE ===== -->
+  <div id="article" class="section active">
+    <div class="section-header">
+      <div class="section-icon" style="background:linear-gradient(135deg,var(--nile),var(--nile-light));">📰</div>
+      <div class="section-title">
+        <h2>The Article</h2>
+        <p>Read carefully — every word could appear in your exercises</p>
+      </div>
+    </div>
+
+    <div class="article-stats">
+      <div class="stat-box"><span class="stat-num">454t</span><span class="stat-label">Plastic collected since 2018</span></div>
+      <div class="stat-box" style="background:linear-gradient(135deg,var(--green),var(--green-light))"><span class="stat-num">180</span><span class="stat-label">Fishers who pivoted to waste</span></div>
+      <div class="stat-box" style="background:linear-gradient(135deg,var(--plastic),var(--plastic-light))"><span class="stat-num">200</span><span class="stat-label">Families on al-Qarsaya</span></div>
+      <div class="stat-box" style="background:linear-gradient(135deg,var(--amber),#f5c842)"><span class="stat-num">150</span><span class="stat-label">Boats distributed free</span></div>
+    </div>
+
+    <div class="article-card">
+      <div class="article-hero-img">
+        <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;">
+          <!-- Sky -->
+          <rect width="700" height="200" fill="#1a3a52"/>
+          <!-- Sun/Moon -->
+          <circle cx="80" cy="50" r="28" fill="#f5c842" opacity="0.9"/>
+          <!-- Buildings silhouette -->
+          <rect x="0" y="90" width="60" height="110" fill="#0d2535"/>
+          <rect x="50" y="70" width="40" height="130" fill="#0d2535"/>
+          <rect x="80" y="100" width="30" height="100" fill="#0d2535"/>
+          <rect x="600" y="80" width="50" height="120" fill="#0d2535"/>
+          <rect x="640" y="95" width="60" height="105" fill="#0d2535"/>
+          <!-- Pyramids -->
+          <polygon points="180,80 240,160 120,160" fill="#1a4a2e"/>
+          <polygon points="260,95 310,160 210,160" fill="#1a4a2e"/>
+          <!-- Nile water -->
+          <rect x="0" y="155" width="700" height="45" fill="#1a5a7a"/>
+          <path d="M0,162 C50,155 100,169 150,162 C200,155 250,169 300,162 C350,155 400,169 450,162 C500,155 550,169 600,162 C640,156 670,163 700,160 L700,200 L0,200Z" fill="#1a6b8a" opacity="0.7"/>
+          <!-- Boat -->
+          <ellipse cx="400" cy="160" rx="55" ry="9" fill="#8B6914"/>
+          <rect x="395" y="140" width="3" height="20" fill="#5a4010"/>
+          <polygon points="398,140 420,148 398,156" fill="#e8c97a"/>
+          <!-- Plastic bottles in water -->
+          <rect x="290" y="158" width="10" height="16" rx="3" fill="#88ccdd" opacity="0.8"/>
+          <rect x="320" y="162" width="8" height="13" rx="2.5" fill="#88ccdd" opacity="0.6"/>
+          <rect x="500" y="159" width="9" height="15" rx="3" fill="#88ccdd" opacity="0.7"/>
+          <!-- Fisher silhouette -->
+          <circle cx="405" cy="148" r="6" fill="#2a1a0a"/>
+          <rect x="402" y="154" width="6" height="8" fill="#2a1a0a"/>
+          <!-- Stars -->
+          <circle cx="150" cy="30" r="1.5" fill="white" opacity="0.7"/>
+          <circle cx="300" cy="20" r="1" fill="white" opacity="0.6"/>
+          <circle cx="450" cy="35" r="1.5" fill="white" opacity="0.5"/>
+          <circle cx="580" cy="25" r="1" fill="white" opacity="0.7"/>
+          <circle cx="650" cy="15" r="1.5" fill="white" opacity="0.6"/>
+          <circle cx="200" cy="10" r="1" fill="white" opacity="0.5"/>
+          <circle cx="530" cy="50" r="1" fill="white" opacity="0.4"/>
+          <!-- Text label -->
+          <text x="350" y="188" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="white" opacity="0.6">al-Qarsaya Island · Cairo · Nile River</text>
+        </svg>
+      </div>
+
+      <div class="article-body">
+        <p>At 6am, Mohammed Ahmed Sayed Mohammed steers his boat from al-Qarsaya island through Cairo's Nile waters towards the capital's riverside clubs. Fifteen years ago, he searched for fish. Now he hunts plastic bottles.</p>
+
+        <div class="article-pull-quote">"The fish fled from the plastic chokehold."</div>
+
+        <p>Sayed, who has lived on the Giza island since arriving from Assiut, further south on the Nile, as a 14-year-old fishing apprentice. He never returned to his village, marrying locally and raising three children who now live alongside him with their 12 grandchildren on the island housing 200 families.</p>
+
+        <p>Declining fish populations, caused by plastic pollution in the river, have forced approximately 180 fishers on al-Qarsaya to pivot from traditional fishing to waste collection.</p>
+
+        <p>VeryNile, launched in 2018 by the Egyptian social enterprise Bassita, has aims to clean up the river by paying fishers above-market rates for collected plastic waste. The initiative buys plastic at prices significantly higher than a standard recycling plant would pay, providing an economic alternative as fish populations decline due to pollution.</p>
+
+        <p>Winter fishing once yielded Sayed 25kg of fish daily. Today, he catches 4–5kg, which he can sell at 70 Egyptian pounds (£1.10) a kilogram. Plastic collection generates higher income: plastic sells for 33 pounds (£0.52) a kilogram, up from eight pounds (£0.13) in 2018 when the VeryNile initiative began. Tin cans fetch 85 pounds (£1.34) a kilogram.</p>
+
+        <p>During summer's low season, Sayed collects 20kg of plastic daily. Winter peaks bring 2,000–3,000 pounds (£31–£47) monthly from plastic alone.</p>
+
+        <div class="article-pull-quote">"I married off my three children from plastic collection income. I built a cafe for my eldest son, Mohammed, on the island, because my sons found no other work."</div>
+
+        <p>Al-Qarsaya sits in central Cairo, a city of 22 million people, yet remains isolated – accessible only by ferry or fishers' boats. The community of fishermen and farmers is battling environmental degradation, and communities shaped by the river must now confront its deteriorating ecosystem.</p>
+
+        <p>Fishers interviewed by the Guardian recalled catches of 6kg–17kg in previous years but today every participant works with VeryNile collecting plastic rather than relying solely on fishing.</p>
+
+        <p>The VeryNile initiative has collected more than 454 tonnes of plastic waste from the Nile since 2018, processing it at a recycling factory in 6th of October City. The organisation distributed 150 boats to fishers without charge and expanded to three locations, including Sayed's birthplace in Assiut.</p>
+
+        <p>"We work with fishermen daily and practically live a full life inside this island," said Amna Karamallah, 20, who leads community responsibility for the initiative while studying online at the University of Khartoum due to the conflict in Sudan.</p>
+
+        <p>The initiative employs 25 island women in kitchen operations, sorting workshops and product design. It established al-Qarsaya emergency clinic and began training farmers in vegetable cultivation, buying produce for the initiative's kitchen, which serves visitors to the island.</p>
+
+        <p>Karamallah described experiments lining the distributed boats with fibre from recycled plastic to increase their durability and extend their working life.</p>
+
+        <p>Hoda Gamal, one of the workshop women, said fishers initially interpreted declining catches as divine punishment. "They didn't know what environmental pollution or plastic pollution meant," she said. "They didn't realise they became guardians of Nile waters by collecting those bottles and plastic bags."</p>
+
+        <p>Al-Qarsaya sits opposite al-Bahr al-Azam Street, one of the main streets in Giza, and hosts the Pharaonic Village tourist attraction. The island's residents work primarily in fishing and farming on land they occupy.</p>
+
+        <p>Al-Qarsaya's central location contrasts with its isolation, and the island retains greenery rare elsewhere in the capital. Waste collected by fishers, much of it from party boats operating on the Nile, is processed into products made from bottle caps and plastic bags. The fishers who once fed Cairo with fish now supply its recycling economy with raw materials transformed from the river's pollution.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VOCABULARY ===== -->
+  <div id="vocab" class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:linear-gradient(135deg,var(--green),var(--green-light));">🔑</div>
+      <div class="section-title">
+        <h2>Key Vocabulary</h2>
+        <p>15 essential words to master for C1 — hover each card to study</p>
+      </div>
+    </div>
+
+    <div class="vocab-grid">
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">pivot</span>
+          <span class="pos">verb</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">To change direction or focus completely, often due to necessity</div>
+          <div class="synonyms">
+            <span class="syn-tag">shift</span><span class="syn-tag">switch</span><span class="syn-tag">transition</span><span class="syn-tag">adapt</span>
+          </div>
+          <div class="example">The company pivoted from selling books to offering digital subscriptions after sales collapsed.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">chokehold</span>
+          <span class="pos">noun</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">A grip that blocks breathing; a situation that suffocates or tightly controls something</div>
+          <div class="synonyms">
+            <span class="syn-tag">stranglehold</span><span class="syn-tag">grip</span><span class="syn-tag">strangling control</span>
+          </div>
+          <div class="example">Debt had a chokehold on the small business, preventing any investment in growth.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">degradation</span>
+          <span class="pos">noun</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">The process of something becoming worse or being gradually destroyed</div>
+          <div class="synonyms">
+            <span class="syn-tag">deterioration</span><span class="syn-tag">decline</span><span class="syn-tag">erosion</span>
+          </div>
+          <div class="example">Soil degradation in the region has reduced crop yields by almost 40% in a decade.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">ecosystem</span>
+          <span class="pos">noun</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">All living things in an area and the way they interact with each other and their environment</div>
+          <div class="synonyms">
+            <span class="syn-tag">habitat</span><span class="syn-tag">biome</span><span class="syn-tag">environment</span>
+          </div>
+          <div class="example">Cutting down mangroves destroys an entire coastal ecosystem, not just the trees themselves.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">compressed</span>
+          <span class="pos">adjective</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">Squeezed tightly into a smaller space than normal</div>
+          <div class="synonyms">
+            <span class="syn-tag">compacted</span><span class="syn-tag">condensed</span><span class="syn-tag">packed</span>
+          </div>
+          <div class="example">The compressed gas inside the cylinder was under enormous and dangerous pressure.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">apprentice</span>
+          <span class="pos">noun</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">Someone who is learning a skill or trade by working alongside an experienced person</div>
+          <div class="synonyms">
+            <span class="syn-tag">trainee</span><span class="syn-tag">learner</span><span class="syn-tag">novice</span>
+          </div>
+          <div class="example">She joined the bakery as an apprentice at sixteen and eventually became head chef.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">initiative</span>
+          <span class="pos">noun</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">A new plan or programme designed to achieve a specific goal</div>
+          <div class="synonyms">
+            <span class="syn-tag">scheme</span><span class="syn-tag">programme</span><span class="syn-tag">project</span>
+          </div>
+          <div class="example">The city launched a major initiative to reduce traffic congestion in the downtown area.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">yield</span>
+          <span class="pos">verb</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">To produce or provide a particular result or amount</div>
+          <div class="synonyms">
+            <span class="syn-tag">generate</span><span class="syn-tag">produce</span><span class="syn-tag">deliver</span>
+          </div>
+          <div class="example">The experiment yielded surprising results that challenged existing scientific theories.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">fetch</span>
+          <span class="pos">verb</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">To be sold for a particular price (used in formal/commercial contexts)</div>
+          <div class="synonyms">
+            <span class="syn-tag">sell for</span><span class="syn-tag">go for</span><span class="syn-tag">command</span>
+          </div>
+          <div class="example">Rare vintage stamps can fetch thousands of dollars at international auctions.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">durability</span>
+          <span class="pos">noun</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">The ability to last a long time without breaking down or wearing out</div>
+          <div class="synonyms">
+            <span class="syn-tag">sturdiness</span><span class="syn-tag">resilience</span><span class="syn-tag">longevity</span>
+          </div>
+          <div class="example">Engineers test products for durability before they are released to the market.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">confront</span>
+          <span class="pos">verb</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">To deal directly and bravely with a difficult or challenging situation</div>
+          <div class="synonyms">
+            <span class="syn-tag">face</span><span class="syn-tag">tackle</span><span class="syn-tag">address</span>
+          </div>
+          <div class="example">Leaders must confront the reality of inequality rather than dismissing it as unavoidable.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">deteriorating</span>
+          <span class="pos">adjective</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">Becoming progressively worse over time</div>
+          <div class="synonyms">
+            <span class="syn-tag">worsening</span><span class="syn-tag">declining</span><span class="syn-tag">decaying</span>
+          </div>
+          <div class="example">The deteriorating road conditions forced authorities to close the highway temporarily.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">isolation</span>
+          <span class="pos">noun</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">The state of being separated or cut off from other people or places</div>
+          <div class="synonyms">
+            <span class="syn-tag">seclusion</span><span class="syn-tag">detachment</span><span class="syn-tag">remoteness</span>
+          </div>
+          <div class="example">Prolonged isolation during the lockdown had measurable effects on mental health.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">adequate</span>
+          <span class="pos">adjective</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">Enough or sufficient for a particular purpose or need</div>
+          <div class="synonyms">
+            <span class="syn-tag">sufficient</span><span class="syn-tag">satisfactory</span><span class="syn-tag">suitable</span>
+          </div>
+          <div class="example">The camp lacked adequate supplies of clean water and basic medical equipment.</div>
+        </div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-left">
+          <span class="word">guardian</span>
+          <span class="pos">noun</span>
+        </div>
+        <div class="vocab-right">
+          <div class="meaning">Someone who protects or takes care of something valuable</div>
+          <div class="synonyms">
+            <span class="syn-tag">protector</span><span class="syn-tag">custodian</span><span class="syn-tag">caretaker</span>
+          </div>
+          <div class="example">National park rangers see themselves as guardians of biodiversity for future generations.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">💡</div>
+      <div class="tip-body">
+        <h4>B2 → C1 Tip: Word Families</h4>
+        <p>Learn every form of these words. <strong>degrade → degradation → degrading → degraded</strong>. C1 speakers switch between forms effortlessly. When you learn a word, always ask: <em>"What are its noun, verb, adjective, and adverb forms?"</em></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COLLOCATIONS ===== -->
+  <div id="collocations" class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:linear-gradient(135deg,var(--plastic),var(--plastic-light));">💬</div>
+      <div class="section-title">
+        <h2>Collocations & Phrases</h2>
+        <p>Natural English combinations that distinguish B2 from C1</p>
+      </div>
+    </div>
+
+    <div class="colloc-grid">
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">above-market rates</div>
+        <div class="colloc-meaning">Prices that are higher than the usual or standard market price</div>
+        <div class="colloc-why">"Above" + noun phrase is a fixed business English pattern for comparisons. Very common in economics journalism.</div>
+        <div class="colloc-example">The charity pays farmers above-market rates to ensure genuinely fair wages.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">economic alternative</div>
+        <div class="colloc-meaning">A different way to earn money or generate income</div>
+        <div class="colloc-why">"Economic" collocates with alternative/opportunity/model — a formal, precise register typical at C1 level.</div>
+        <div class="colloc-example">Solar energy has become a viable economic alternative to fossil fuels in many regions.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">low season</div>
+        <div class="colloc-meaning">The period when business activity or natural output is at its lowest</div>
+        <div class="colloc-why">Opposite of "peak season"; standard in tourism, trade, and ecological writing. Don't say "weak time."</div>
+        <div class="colloc-example">Hotels offer steep discounts during the low season to attract off-peak travellers.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">without charge</div>
+        <div class="colloc-meaning">Completely free; at no cost to the recipient</div>
+        <div class="colloc-why">More formal than "for free." Natural in official reports, journalism, and humanitarian contexts.</div>
+        <div class="colloc-example">Members of the charitable organisation can access legal advice without charge.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">battle environmental degradation</div>
+        <div class="colloc-meaning">Actively fight against the worsening of natural conditions</div>
+        <div class="colloc-why">"Battle" is used metaphorically with serious ongoing struggles — it implies sustained effort against an enemy.</div>
+        <div class="colloc-example">Coastal towns are battling environmental degradation caused by rising sea levels.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">raw materials</div>
+        <div class="colloc-meaning">Natural or basic substances used to make products</div>
+        <div class="colloc-why">A fixed collocation in manufacturing and economics. Never say "base materials" or "original materials."</div>
+        <div class="colloc-example">The factory imports raw materials from three different continents to manufacture its products.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">declining populations</div>
+        <div class="colloc-meaning">A group — animal, human, or otherwise — that is getting smaller over time</div>
+        <div class="colloc-why">"Declining" powerfully collocates with populations, rates, and numbers in environmental and academic writing.</div>
+        <div class="colloc-example">Declining bee populations pose a serious threat to agricultural output worldwide.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">forces X to do Y</div>
+        <div class="colloc-meaning">Makes someone change their behaviour due to external pressure</div>
+        <div class="colloc-why">"Force" conveys external necessity more powerfully than "make." It implies the person had no real choice.</div>
+        <div class="colloc-example">Rising costs forced the restaurant to reduce its menu and lay off several staff.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">extended working life</div>
+        <div class="colloc-meaning">Made something last longer before it stops being useful or functional</div>
+        <div class="colloc-why">"Extend" + "working life" is a technical/engineering collocation — also used in medical and business contexts.</div>
+        <div class="colloc-example">Regular maintenance and servicing can significantly extend the working life of industrial equipment.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">supply X with Y</div>
+        <div class="colloc-meaning">To regularly provide someone with something they need</div>
+        <div class="colloc-why">The pattern supply + person + with + thing is fixed. Don't say "supply Y to X" in most contexts.</div>
+        <div class="colloc-example">The local cooperative supplies the school canteen with fresh organic vegetables every Monday.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">interpret X as Y</div>
+        <div class="colloc-meaning">To understand or explain something as having a particular meaning</div>
+        <div class="colloc-why">Formal verb "interpret" + preposition "as" is a fixed academic/journalistic pattern. Very useful at C1.</div>
+        <div class="colloc-example">Villagers initially interpreted the floods as divine punishment rather than a climate event.</div>
+      </div>
+
+      <div class="colloc-card">
+        <div class="colloc-phrase">rely solely on</div>
+        <div class="colloc-meaning">To depend completely and only on one thing or source</div>
+        <div class="colloc-why">"Solely" strengthens "rely on" — "rely only on" sounds weaker. A precise, formal adverb at C1 level.</div>
+        <div class="colloc-example">Investors who rely solely on one asset class take on unnecessarily high financial risk.</div>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-body">
+        <h4>C1 Collocation Strategy</h4>
+        <p>When you encounter a new phrase, ask: <em>"What verb/adjective does this noun most naturally take?"</em> A C1 speaker says <strong>"battle degradation"</strong>, not "fight degradation." They say <strong>"fetch a high price,"</strong> not "get a high price." These small choices signal fluency.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STRUCTURES ===== -->
+  <div id="structures" class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:linear-gradient(135deg,var(--amber),var(--amber-light));color:var(--dark);">🏗️</div>
+      <div class="section-title">
+        <h2>Sentence Structures</h2>
+        <p>Five advanced patterns used in the article — master these to write like a C1 speaker</p>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="structure-header">Structure 1 — Embedded Cause Clause (Packs two ideas into one sentence)</div>
+      <div class="structure-body">
+        <div class="structure-quote">
+          "Declining fish populations, <strong>caused by</strong> plastic pollution in the river, <strong>have forced</strong> approximately 180 fishers to pivot from traditional fishing to waste collection."
+        </div>
+        <div class="structure-explain">
+          A past participle phrase (<em>caused by...</em>) is embedded mid-sentence as a non-defining clause. This is a key C1 technique — it packs <strong>cause</strong> and <strong>effect</strong> into a single elegant sentence without using "because." It signals sophistication because you're compressing information instead of using two shorter sentences.
+        </div>
+        <div class="structure-template">[Subject], caused by [reason], have forced [object] to [action].</div>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="structure-header">Structure 2 — "Once" for Past Habit + "Today" Contrast</div>
+      <div class="structure-body">
+        <div class="structure-quote">
+          "Winter fishing <strong>once yielded</strong> Sayed 25kg of fish daily. <strong>Today</strong>, he catches 4–5kg."
+        </div>
+        <div class="structure-explain">
+          The adverb <strong>"once"</strong> signals a past habit elegantly — more literary than "used to." Paired with "Today," it creates a sharp, dramatic contrast. This before-vs-now structure is extremely common in journalism and academic writing to highlight change over time.
+        </div>
+        <div class="structure-template">[Subject] once [verb + past amount]. Today, [contrasting reality].</div>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="structure-header">Structure 3 — Appositive for Identity (Describe and introduce simultaneously)</div>
+      <div class="structure-body">
+        <div class="structure-quote">
+          "Amna Karamallah, <strong>20, who leads community responsibility for the initiative</strong> while studying online..."
+        </div>
+        <div class="structure-explain">
+          Appositives (extra information inserted with commas) allow you to introduce a person, their age, and their role all in one phrase. This makes your writing denser and more efficient — a hallmark of C1 and above. Avoid writing three separate sentences when one appositive will do the same job.
+        </div>
+        <div class="structure-template">[Name], [age/title], who [does something], [main verb clause]...</div>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="structure-header">Structure 4 — "Yet" for Surprising Contrast (More formal than "but")</div>
+      <div class="structure-body">
+        <div class="structure-quote">
+          "Al-Qarsaya sits in central Cairo, a city of 22 million people, <strong>yet remains isolated</strong>."
+        </div>
+        <div class="structure-explain">
+          <strong>"Yet"</strong> as a conjunction (not "but") signals a stronger, more formal contrast. It implies the contrast is surprising or even paradoxical — very effective in academic writing, journalism, and formal essays. It tells the reader: "this is unexpected, pay attention."
+        </div>
+        <div class="structure-template">[Subject] [positive/expected fact], yet [contrasting/surprising reality].</div>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="structure-header">Structure 5 — Passive Voice for Focus Shift</div>
+      <div class="structure-body">
+        <div class="structure-quote">
+          "Waste collected by fishers... <strong>is processed into</strong> products made from bottle caps."
+        </div>
+        <div class="structure-explain">
+          The passive voice shifts focus from <em>who does the action</em> to <em>what happens to the subject</em>. Use it when the result matters more than the agent, or when the agent is unknown or unimportant. This is standard in scientific writing, journalism, and environmental reporting. C1 speakers use it purposefully, not by accident.
+        </div>
+        <div class="structure-template">[Object/subject] is/are [past participle] + [prepositional phrase of result/purpose].</div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">✍️</div>
+      <div class="tip-body">
+        <h4>Writing Challenge</h4>
+        <p>Write 5 sentences — one using each structure above — about a topic you care about. This forces you to actively own these patterns, not just recognise them. Recognition is B2. Production is C1.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRACTICE ===== -->
+  <div id="practice" class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:linear-gradient(135deg,var(--purple),var(--purple-light));">✏️</div>
+      <div class="section-title">
+        <h2>Practice Section</h2>
+        <p>Fill-in-the-blank, multiple choice, and paraphrasing — test yourself</p>
+      </div>
+    </div>
+
+    <div class="practice-tabs">
+      <button class="practice-tab active" onclick="showPractice('fill', this)">📝 Fill in the Blank (10)</button>
+      <button class="practice-tab" onclick="showPractice('mc', this)">🔘 Multiple Choice (10)</button>
+      <button class="practice-tab" onclick="showPractice('para', this)">🔄 Paraphrasing (5)</button>
+    </div>
+
+    <!-- FILL IN THE BLANK -->
+    <div id="fill" class="practice-set active">
+
+      <!-- Live score bar -->
+      <div style="background:white;border-radius:14px;padding:16px 22px;margin-bottom:22px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-weight:800;color:var(--dark);font-size:1rem;">📝 Fill in the Blank</div>
+          <div style="font-size:0.82rem;color:#888;margin-top:2px;">Type your answer and click Check — each answer locks after submission</div>
+        </div>
+        <div id="fill-live-score" style="background:var(--nile-pale);color:var(--nile);font-weight:800;font-size:0.9rem;padding:8px 18px;border-radius:20px;border:1px solid var(--nile-light);">✅ 0 / 0 answered</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">1</div>
+        <div class="q-text">The drought _____________ farmers to sell their land and relocate to the city.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f1">
+        <br><button class="check-btn" onclick="checkFill('f1','forced')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f1">✅ Answer: <strong>forced</strong> — "force X to do Y" is the natural collocation here.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">2</div>
+        <div class="q-text">She joined the law firm as a young _____________ and learned everything from experienced partners.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f2">
+        <br><button class="check-btn" onclick="checkFill('f2','apprentice')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f2">✅ Answer: <strong>apprentice</strong> — someone learning a skill by working alongside an expert.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">3</div>
+        <div class="q-text">The new government _____________ a major initiative to combat youth unemployment.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f3">
+        <br><button class="check-btn" onclick="checkFill('f3','launched')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f3">✅ Answer: <strong>launched</strong> — you "launch" an initiative, scheme, or programme.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">4</div>
+        <div class="q-text">Rare minerals found in the region can _____________ extremely high prices on global markets.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f4">
+        <br><button class="check-btn" onclick="checkFill('f4','fetch')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f4">✅ Answer: <strong>fetch</strong> — used specifically when talking about prices something is sold for.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">5</div>
+        <div class="q-text">The organisation provides legal advice to vulnerable residents _____________ charge.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f5">
+        <br><button class="check-btn" onclick="checkFill('f5','without')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f5">✅ Answer: <strong>without</strong> — "without charge" = free. A formal expression.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">6</div>
+        <div class="q-text">Better materials significantly extended the working _____________ of the fishing boats.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f6">
+        <br><button class="check-btn" onclick="checkFill('f6','life')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f6">✅ Answer: <strong>life</strong> — "working life" is the fixed collocation.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">7</div>
+        <div class="q-text">The river once _____________ large quantities of fish, but pollution changed everything.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f7">
+        <br><button class="check-btn" onclick="checkFill('f7','yielded')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f7">✅ Answer: <strong>yielded</strong> — "yield" = to produce or provide an amount.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">8</div>
+        <div class="q-text">Tourism drops sharply during the _____________ season when temperatures become extreme.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f8">
+        <br><button class="check-btn" onclick="checkFill('f8','low')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f8">✅ Answer: <strong>low</strong> — "low season" = the quietest or least productive period.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">9</div>
+        <div class="q-text">The city sits on a major trade route, _____________ remains largely undeveloped.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f9">
+        <br><button class="check-btn" onclick="checkFill('f9','yet')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f9">✅ Answer: <strong>yet</strong> — "yet" signals a surprising or ironic contrast. More formal than "but."</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">10</div>
+        <div class="q-text">The startup decided to _____________ from social media to business productivity software.</div>
+        <input class="fill-input" placeholder="Type your answer..." id="f10">
+        <br><button class="check-btn" onclick="checkFill('f10','pivot')">Check Answer</button>
+        <div class="answer-reveal" id="ans-f10">✅ Answer: <strong>pivot</strong> — to shift direction completely, often due to necessity or opportunity.</div>
+      </div>
+
+      <!-- Fill Score Result Panel -->
+      <div id="fill-score-panel" style="display:none;"></div>
+
+    </div>
+
+    <!-- MULTIPLE CHOICE -->
+    <div id="mc" class="practice-set">
+
+      <!-- Live score bar -->
+      <div style="background:white;border-radius:14px;padding:16px 22px;margin-bottom:22px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-weight:800;color:var(--dark);font-size:1rem;">🔘 Multiple Choice</div>
+          <div style="font-size:0.82rem;color:#888;margin-top:2px;">Click an option — it locks immediately and shows if you were right</div>
+        </div>
+        <div id="mc-live-score" style="background:var(--green-pale);color:var(--green);font-weight:800;font-size:0.9rem;padding:8px 18px;border-radius:20px;border:1px solid var(--green-light);">✅ 0 / 0 answered</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">1</div>
+        <div class="q-text">Which word best fits: "The government launched a new _____________ to reduce plastic waste in the ocean."</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">a) degradation</button>
+          <button class="mc-opt" onclick="checkMC(this,'correct')">b) initiative</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">c) isolation</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) apprentice</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">2</div>
+        <div class="q-text">"The company _____________ from manufacturing cars to producing electric bicycles."</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">a) fetched</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">b) confronted</button>
+          <button class="mc-opt" onclick="checkMC(this,'correct')">c) pivoted</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) yielded</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">3</div>
+        <div class="q-text">Which phrase correctly describes something given for free?</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">a) above-market rate</button>
+          <button class="mc-opt" onclick="checkMC(this,'correct')">b) without charge</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">c) peak season</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) raw materials</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">4</div>
+        <div class="q-text">"The _____________ of the building's structure became obvious after the earthquake."</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'correct')">a) deterioration</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">b) isolation</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">c) durability</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) ecosystem</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">5</div>
+        <div class="q-text">Which sentence uses "yet" correctly as a formal contrast?</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">a) "He was tired yet went to bed early."</button>
+          <button class="mc-opt" onclick="checkMC(this,'correct')">b) "The city is modern, yet lacks basic services."</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">c) "She yet finished her homework."</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) "They yet arrived on time."</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">6</div>
+        <div class="q-text">"The recycling plant processes _____________ materials like glass and metal into new products."</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'correct')">a) raw</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">b) adequate</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">c) compressed</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) declining</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">7</div>
+        <div class="q-text">Which collocation is correct in English?</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">a) "battle a population"</button>
+          <button class="mc-opt" onclick="checkMC(this,'correct')">b) "battle degradation"</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">c) "battle a yield"</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) "battle a pivot"</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">8</div>
+        <div class="q-text">"The old machine had poor _____________ and broke down frequently."</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">a) isolation</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">b) initiative</button>
+          <button class="mc-opt" onclick="checkMC(this,'correct')">c) durability</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) apprentice</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">9</div>
+        <div class="q-text">The passive voice in "Waste is processed into products" emphasises:</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">a) who does the processing</button>
+          <button class="mc-opt" onclick="checkMC(this,'correct')">b) what happens to the waste</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">c) when it happens</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) why it's processed</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">10</div>
+        <div class="q-text">"Declining bee _____________ threaten global agriculture." — Fill in the correct word.</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">a) ecosystems</button>
+          <button class="mc-opt" onclick="checkMC(this,'correct')">b) populations</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">c) seasons</button>
+          <button class="mc-opt" onclick="checkMC(this,'wrong')">d) initiatives</button>
+        </div>
+      </div>
+
+      <!-- MC Score Result Panel -->
+      <div id="mc-score-panel" style="display:none;"></div>
+
+    </div>
+
+    <!-- PARAPHRASING -->
+    <div id="para" class="practice-set">
+
+      <div class="question-card">
+        <div class="q-num">1</div>
+        <div class="q-text">Rewrite this sentence without changing the meaning:</div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-style:italic;color:var(--dark);">
+          "The fish fled from the plastic chokehold."
+        </div>
+        <div class="hint-badge">💡 Use: driven away / pollution</div>
+        <textarea class="paraphrase-area" placeholder="Write your paraphrase here..."></textarea>
+        <button class="check-btn" onclick="this.nextElementSibling.classList.toggle('show')">See Model Answer</button>
+        <div class="answer-reveal">✅ <strong>Model:</strong> Fish were driven away from the river by the suffocating grip of plastic pollution. <em>(Uses passive + metaphor)</em></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">2</div>
+        <div class="q-text">Rewrite this sentence without changing the meaning:</div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-style:italic;color:var(--dark);">
+          "He never returned to his village, marrying locally and raising three children."
+        </div>
+        <div class="hint-badge">💡 Use: settled / building a family</div>
+        <textarea class="paraphrase-area" placeholder="Write your paraphrase here..."></textarea>
+        <button class="check-btn" onclick="this.nextElementSibling.classList.toggle('show')">See Model Answer</button>
+        <div class="answer-reveal">✅ <strong>Model:</strong> He settled permanently in the area, building a family there rather than ever going back to his hometown.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">3</div>
+        <div class="q-text">Rewrite this sentence without changing the meaning:</div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-style:italic;color:var(--dark);">
+          "VeryNile pays fishers above-market rates for collected plastic waste."
+        </div>
+        <div class="hint-badge">💡 Use: compensates / exceeds</div>
+        <textarea class="paraphrase-area" placeholder="Write your paraphrase here..."></textarea>
+        <button class="check-btn" onclick="this.nextElementSibling.classList.toggle('show')">See Model Answer</button>
+        <div class="answer-reveal">✅ <strong>Model:</strong> VeryNile compensates fishers at a rate that exceeds the standard market price for the plastic they collect.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">4</div>
+        <div class="q-text">Rewrite this sentence without changing the meaning:</div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-style:italic;color:var(--dark);">
+          "They didn't know what environmental pollution meant."
+        </div>
+        <div class="hint-badge">💡 Use: lacked awareness / concept</div>
+        <textarea class="paraphrase-area" placeholder="Write your paraphrase here..."></textarea>
+        <button class="check-btn" onclick="this.nextElementSibling.classList.toggle('show')">See Model Answer</button>
+        <div class="answer-reveal">✅ <strong>Model:</strong> They lacked any awareness of the concept of environmental pollution and its consequences.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-num">5</div>
+        <div class="q-text">Rewrite this sentence without changing the meaning:</div>
+        <div style="background:#f7f9fc;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-style:italic;color:var(--dark);">
+          "The island is accessible only by ferry or fishers' boats."
+        </div>
+        <div class="hint-badge">💡 Use: can only be reached / transportation</div>
+        <textarea class="paraphrase-area" placeholder="Write your paraphrase here..."></textarea>
+        <button class="check-btn" onclick="this.nextElementSibling.classList.toggle('show')">See Model Answer</button>
+        <div class="answer-reveal">✅ <strong>Model:</strong> The island can only be reached via ferry or by using the transportation available to local fishermen.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== ACTIVE RECALL ===== -->
+  <div id="recall" class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:linear-gradient(135deg,#f0a500,#f5c842);color:var(--dark);">🧠</div>
+      <div class="section-title">
+        <h2>Active Recall Challenge</h2>
+        <p>10 sentences from the article — fill in the missing word without looking back</p>
+      </div>
+    </div>
+
+    <div class="score-bar">
+      <div class="score-emoji">🎯</div>
+      <div class="score-info">
+        <h3>The Hardest Section</h3>
+        <p>Active recall is the most effective way to move vocabulary into long-term memory. Struggle — then reveal.</p>
+      </div>
+      <div id="recall-live-score" style="background:#fff8e1;color:#f0a500;font-weight:800;font-size:0.9rem;padding:8px 18px;border-radius:20px;border:1px solid #f0a500;white-space:nowrap;">🔍 0 / 10 revealed</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">1</div>
+      <div class="recall-sentence">
+        "The fish fled from the plastic <input class="recall-input" placeholder="______" id="r1">."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r1')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r1">✅ <strong>chokehold</strong> — A grip that suffocates; used metaphorically for plastic's strangling effect on the river.</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">2</div>
+      <div class="recall-sentence">
+        "Declining fish populations, caused by plastic pollution in the river, have <input class="recall-input" placeholder="______" id="r2" style="min-width:80px"> approximately 180 fishers to <input class="recall-input" placeholder="______" id="r3"> from traditional fishing."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r2')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r2">✅ <strong>forced / pivot</strong> — "force X to pivot" = make someone change direction due to external pressure.</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">3</div>
+      <div class="recall-sentence">
+        "I married off my three children from plastic collection <input class="recall-input" placeholder="______" id="r4">."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r3')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r3">✅ <strong>income</strong> — Money earned regularly from work or investments.</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">4</div>
+      <div class="recall-sentence">
+        "Al-Qarsaya sits in central Cairo, a city of 22 million people, yet remains <input class="recall-input" placeholder="______" id="r5">."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r4')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r4">✅ <strong>isolated</strong> — Separated from others; the contrast with "central Cairo" is the point. "Yet" signals surprise.</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">5</div>
+      <div class="recall-sentence">
+        "Winter fishing once <input class="recall-input" placeholder="______" id="r6"> Sayed 25kg of fish daily."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r5')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r5">✅ <strong>yielded</strong> — To produce or provide an amount. "Once yielded" = used to produce (but no longer does).</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">6</div>
+      <div class="recall-sentence">
+        "The organisation distributed 150 <input class="recall-input" placeholder="______" id="r7"> to fishers without charge."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r6')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r6">✅ <strong>boats</strong> — 150 boats given freely. "Without charge" = for free, at no cost.</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">7</div>
+      <div class="recall-sentence">
+        "They didn't realise they became <input class="recall-input" placeholder="______" id="r8"> of Nile waters by collecting those bottles and plastic bags."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r7')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r7">✅ <strong>guardians</strong> — Protectors or caretakers of something precious. A powerful, dignifying word choice.</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">8</div>
+      <div class="recall-sentence">
+        "Karamallah described experiments lining the boats with fibre from recycled plastic to increase their <input class="recall-input" placeholder="______" id="r9">."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r8')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r8">✅ <strong>durability</strong> — The ability to last a long time. Collocates with "increase" and "extend."</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">9</div>
+      <div class="recall-sentence">
+        "Fishers initially interpreted declining catches as divine <input class="recall-input" placeholder="______" id="r10">."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r9')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r9">✅ <strong>punishment</strong> — "Interpret X as Y" = to understand something as having a particular meaning. "Divine punishment" = suffering sent by God.</div>
+    </div>
+
+    <div class="recall-card">
+      <div class="recall-num">10</div>
+      <div class="recall-sentence">
+        "The fishers who once fed Cairo with fish now <input class="recall-input" placeholder="______" id="r11"> its recycling economy with raw materials."
+      </div>
+      <button class="recall-reveal-btn" onclick="toggleRecall('recall-r10')">Reveal Answer</button>
+      <div class="recall-answer" id="recall-r10">✅ <strong>supply</strong> — "Supply X with Y" = provide regularly. Notice the beautiful parallel structure: "fed...with fish" → "supply...with raw materials."</div>
+    </div>
+
+    <!-- Recall Score Panel -->
+    <div id="recall-score-panel" style="display:none;"></div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🧠</div>
+      <div class="tip-body">
+        <h4>Active Recall Science</h4>
+        <p>Studies show that testing yourself — even when you get answers wrong — is up to <strong>3x more effective</strong> than re-reading. Come back to this section tomorrow and try again without any hints. That second attempt is where real learning happens.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ========== SCORE STATE ==========
+  const scores = {
+    fill: { correct: 0, total: 10, answered: new Set() },
+    mc:   { correct: 0, total: 10, answered: new Set() },
+    recall: { revealed: 0, total: 10 }
+  };
+
+  // ========== NAVIGATION ==========
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showPractice(id, btn) {
+    document.querySelectorAll('.practice-set').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.practice-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ========== SCORE DISPLAY HELPERS ==========
+  function getGrade(pct) {
+    if (pct === 100) return { label: '🏆 Perfect!', color: '#2d7a4f', bg: '#d4f0e2', msg: 'Outstanding! You nailed every single one.' };
+    if (pct >= 80)  return { label: '🌟 Excellent', color: '#1a6b8a', bg: '#d0eef7', msg: 'Brilliant work — you\'re thinking at C1 level!' };
+    if (pct >= 60)  return { label: '👍 Good', color: '#f0a500', bg: '#fff8e1', msg: 'Solid effort! Review the ones you missed.' };
+    if (pct >= 40)  return { label: '📖 Keep Going', color: '#7b4fa6', bg: '#f5eefb', msg: 'You\'re building momentum — practice makes perfect.' };
+    return { label: '💪 Keep Trying', color: '#e84c4c', bg: '#ffe8e8', msg: 'Don\'t give up! Re-read the vocabulary cards and try again.' };
+  }
+
+  function renderScorePanel(panelId, correct, total) {
+    const pct = Math.round((correct / total) * 100);
+    const grade = getGrade(pct);
+    const panel = document.getElementById(panelId);
+    const filled = Math.round((correct / total) * 20);
+    const bar = '█'.repeat(filled) + '░'.repeat(20 - filled);
+
+    panel.innerHTML = `
+      <div style="background:${grade.bg};border:2px solid ${grade.color};border-radius:18px;padding:24px 28px;margin-top:28px;animation:fadeUp 0.5s ease;">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+          <div style="font-size:2.6rem;">${grade.label.split(' ')[0]}</div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:${grade.color};">${grade.label.split(' ').slice(1).join(' ')}</div>
+            <div style="font-size:0.9rem;color:#555;margin-top:2px;">${grade.msg}</div>
+          </div>
+          <div style="margin-left:auto;text-align:center;">
+            <div style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:${grade.color};line-height:1;">${correct}/${total}</div>
+            <div style="font-size:0.8rem;font-weight:700;color:#888;">SCORE</div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;color:#777;margin-bottom:6px;">
+            <span>Progress</span><span>${pct}%</span>
+          </div>
+          <div style="height:14px;background:#e0e8f0;border-radius:7px;overflow:hidden;">
+            <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,${grade.color},${grade.color}99);border-radius:7px;transition:width 1s ease;"></div>
+          </div>
+        </div>
+        <div style="font-family:monospace;font-size:0.8rem;color:${grade.color};letter-spacing:1px;">${bar} ${pct}%</div>
+      </div>`;
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ========== FILL IN THE BLANK ==========
+  const fillAnswers = {
+    f1:'forced', f2:'apprentice', f3:'launched', f4:'fetch',
+    f5:'without', f6:'life', f7:'yielded', f8:'low', f9:'yet', f10:'pivot'
+  };
+
+  function checkFill(inputId, correctAnswer) {
+    if (scores.fill.answered.has(inputId)) return; // prevent double scoring
+    const input = document.getElementById(inputId);
+    const ansDiv = document.getElementById('ans-' + inputId);
+    const val = input.value.trim().toLowerCase();
+    ansDiv.classList.add('show');
+    input.disabled = true;
+
+    if (val === correctAnswer.toLowerCase()) {
+      input.style.borderColor = '#2d7a4f';
+      input.style.background = '#d4f0e2';
+      scores.fill.correct++;
+    } else {
+      input.style.borderColor = '#e84c4c';
+      input.style.background = '#ffe8e8';
+    }
+    scores.fill.answered.add(inputId);
+    updateFillScoreBar();
+
+    if (scores.fill.answered.size === scores.fill.total) {
+      renderScorePanel('fill-score-panel', scores.fill.correct, scores.fill.total);
+    }
+  }
+
+  function updateFillScoreBar() {
+    const el = document.getElementById('fill-live-score');
+    if (el) {
+      el.textContent = `✅ ${scores.fill.correct} / ${scores.fill.answered.size} answered`;
+    }
+  }
+
+  // ========== MULTIPLE CHOICE ==========
+  function checkMC(btn, result) {
+    const card = btn.closest('.question-card');
+    if (card.dataset.answered) return;
+    card.dataset.answered = 'true';
+
+    card.querySelectorAll('.mc-opt').forEach(b => {
+      b.disabled = true;
+      b.style.cursor = 'default';
+    });
+    btn.classList.add(result);
+    if (result === 'correct') {
+      scores.mc.correct++;
+    } else {
+      card.querySelectorAll('.mc-opt').forEach(b => {
+        if (b.getAttribute('onclick').includes("'correct'")) b.classList.add('correct');
+      });
+    }
+    scores.mc.answered.add(card);
+    updateMCScoreBar();
+
+    if (scores.mc.answered.size === scores.mc.total) {
+      renderScorePanel('mc-score-panel', scores.mc.correct, scores.mc.total);
+    }
+  }
+
+  function updateMCScoreBar() {
+    const el = document.getElementById('mc-live-score');
+    if (el) el.textContent = `✅ ${scores.mc.correct} / ${scores.mc.answered.size} answered`;
+  }
+
+  // ========== RECALL ==========
+  function toggleRecall(id) {
+    const el = document.getElementById(id);
+    const wasHidden = !el.classList.contains('show');
+    el.classList.toggle('show');
+    if (wasHidden) {
+      scores.recall.revealed++;
+      updateRecallScoreBar();
+      if (scores.recall.revealed === scores.recall.total) {
+        renderRecallPanel();
+      }
+    }
+  }
+
+  function updateRecallScoreBar() {
+    const el = document.getElementById('recall-live-score');
+    if (el) el.textContent = `🔍 ${scores.recall.revealed} / ${scores.recall.total} revealed`;
+  }
+
+  function renderRecallPanel() {
+    const panel = document.getElementById('recall-score-panel');
+    panel.innerHTML = `
+      <div style="background:linear-gradient(135deg,#fff8e1,#ffefc5);border:2px solid #f0a500;border-radius:18px;padding:24px 28px;margin-top:28px;animation:fadeUp 0.5s ease;">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+          <div style="font-size:2.6rem;">🧠</div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#7a5000;">Recall Complete!</div>
+            <div style="font-size:0.9rem;color:#7a6000;margin-top:2px;">You revealed all 10 answers. Come back tomorrow and try writing them from memory before revealing!</div>
+          </div>
+          <div style="margin-left:auto;text-align:center;">
+            <div style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:#f0a500;line-height:1;">10/10</div>
+            <div style="font-size:0.8rem;font-weight:700;color:#888;">REVEALED</div>
+          </div>
+        </div>
+        <div style="background:rgba(240,165,0,0.15);border-radius:10px;padding:12px 16px;font-size:0.88rem;color:#7a5000;font-weight:600;">
+          ⭐ Pro tip: Now close this file, wait 24 hours, and try writing all 10 answers from memory. That's how you reach C1.
+        </div>
+      </div>`;
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ========== GLOBAL SCORE DASHBOARD ==========
+  function updateGlobalDashboard() {
+    const fillPct = scores.fill.total > 0 ? Math.round((scores.fill.correct / scores.fill.total) * 100) : 0;
+    const mcPct = scores.mc.total > 0 ? Math.round((scores.mc.correct / scores.mc.total) * 100) : 0;
+    const total = scores.fill.correct + scores.mc.correct;
+    const outOf = scores.fill.total + scores.mc.total;
+    const overall = Math.round((total / outOf) * 100);
+
+    const dash = document.getElementById('global-dashboard');
+    if (dash) {
+      document.getElementById('gd-fill').textContent = `${scores.fill.correct}/${scores.fill.total}`;
+      document.getElementById('gd-mc').textContent = `${scores.mc.correct}/${scores.mc.total}`;
+      document.getElementById('gd-total').textContent = `${total}/${outOf}`;
+      document.getElementById('gd-pct').textContent = `${overall}%`;
+      document.getElementById('gd-bar-fill').style.width = `${fillPct}%`;
+      document.getElementById('gd-bar-mc').style.width = `${mcPct}%`;
+      document.getElementById('gd-bar-overall').style.width = `${overall}%`;
+    }
+  }
+
+  // Call dashboard update whenever scores change
+  const origCheckFill = checkFill;
+  const origCheckMC = checkMC;
+
+  setInterval(updateGlobalDashboard, 800);
+</script>
+</body>
+</html>
